@@ -1,0 +1,34 @@
+
+:root{
+  --bg:#ffffff; --fg:#111; --muted:#666; --card:#fff; --line:#eaeaea; --accent:#efefef; --danger:#ffe9e9; --dangerText:#b8322a;
+  --radius:16px;
+}
+*{ box-sizing:border-box; }
+body{ margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; background:var(--bg); color:var(--fg); }
+header{ display:flex; align-items:center; gap:12px; padding:16px; border-bottom:1px solid var(--line); background:#fafafa; position:sticky; top:0; z-index:2;}
+.logo{ width:44px; height:44px; border-radius:50%; }
+h1{ margin:0; font-size:1.4rem; }
+.subtitle{ margin:2px 0 0; color:var(--muted); font-size:.9rem; }
+main{ max-width:860px; margin:0 auto; padding:16px; }
+.toolbar{ display:flex; flex-wrap:wrap; gap:8px; }
+.toolbar input{ flex:1 1 220px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; }
+button{ padding:10px 12px; border-radius:12px; border:1px solid var(--line); background:var(--accent); font-weight:600; cursor:pointer; }
+button.danger{ background:var(--danger); color:var(--dangerText); border-color:#ffd0d0; }
+button.mini{ padding:6px 10px; }
+.row{ display:flex; align-items:center; }
+.space{ justify-content:space-between; }
+.gap{ gap:8px; }
+.mt{ margin-top:8px; }
+.players{ display:grid; grid-template-columns:1fr; gap:12px; margin-top:12px; }
+.card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:12px; box-shadow: 0 2px 8px rgba(0,0,0,.03); }
+.player-name{ margin:0; font-size:1.15rem; }
+.balance{ margin-top:4px; color:#333; }
+.history{ margin-top:8px; }
+.history .rowline{ font-size:.9rem; color:#444; padding:3px 0; border-bottom:1px dashed var(--line); }
+.summary{ display:flex; justify-content:space-between; align-items:center; margin-top:10px; }
+footer{ text-align:center; padding:24px 12px; color:var(--muted); }
+dialog{ border:none; border-radius:16px; padding:16px; max-width:420px; width:92vw; }
+dialog form label{ display:block; margin:10px 0; }
+dialog input{ width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:12px; }
+dialog menu{ display:flex; justify-content:flex-end; gap:8px; padding:0; margin:0; }
+@media(min-width:700px){ .players{ grid-template-columns:1fr 1fr; } }

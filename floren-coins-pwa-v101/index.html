@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Floren Coins</title>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/floren.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/floren.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="assets/floren.png" alt="Floren Coin" class="logo">
+    <div>
+      <h1>Floren Coins</h1>
+      <p class="subtitle">Control sencillo de monedas por jugador (offline)</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="toolbar">
+      <input id="playerName" type="text" placeholder="Nombre del jugador" />
+      <button id="addPlayerBtn">Añadir jugador</button>
+      <button id="exportBtn">Exportar CSV</button>
+      <button id="backupBtn">Exportar JSON</button>
+      <button id="restoreBtn">Importar JSON</button>
+    </section>
+
+    <section class="summary">
+      <div><strong>Total monedas:</strong> <span id="totalSpan">0</span></div>
+      <div class="install-wrapper"><button id="installBtn" hidden>Instalar app</button></div>
+    </section>
+
+    <section id="players" class="players"></section>
+  </main>
+
+  <footer>
+    <small>Datos guardados localmente en tu dispositivo · PWA instalable · v1.0.1</small>
+  </footer>
+
+  <template id="playerTpl">
+    <article class="card">
+      <div class="row space">
+        <div>
+          <h3 class="player-name"></h3>
+          <div class="balance">Saldo: <span class="balance-val">0</span></div>
+        </div>
+        <div class="row gap">
+          <button class="mini" data-action="quickAdd">+1</button>
+          <button class="mini" data-action="quickSub">-1</button>
+          <button class="mini" data-action="adjust">±</button>
+        </div>
+      </div>
+      <div class="history"></div>
+      <div class="row gap mt">
+        <button data-action="undo">Deshacer</button>
+        <button data-action="rename">Renombrar</button>
+        <button data-action="reset" class="danger">Reiniciar</button>
+        <button data-action="remove" class="danger">Eliminar</button>
+      </div>
+    </article>
+  </template>
+
+  <dialog id="adjustDlg">
+    <form method="dialog" id="adjustForm">
+      <h3>Ajustar saldo</h3>
+      <fieldset class="row gap">
+        <label><input type="radio" name="op" value="add" checked> Sumar</label>
+        <label><input type="radio" name="op" value="sub"> Restar</label>
+      </fieldset>
+      <label>Importe
+        <input name="amount" id="amountInput" type="number" step="1" min="1" required placeholder="1">
+      </label>
+      <label>Motivo
+        <select id="reasonSelect" name="reasonSelect"></select>
+      </label>
+      <label id="reasonOtherWrap" style="display:none">Describe el motivo
+        <input name="reasonOther" id="reasonOther" type="text" maxlength="200" placeholder="Escribe el motivo">
+      </label>
+      <menu>
+        <button value="close">Cerrar</button>
+        <button id="applyBtn" value="apply">Aplicar</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+  </script>
+</body>
+</html>
